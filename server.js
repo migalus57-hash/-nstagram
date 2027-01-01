@@ -40,6 +40,14 @@ app.use((req, res, next) => {
 
   next();
 });
+app.post("/login", (req, res) => {
+  const { username, password } = req.body;
+  if (username === "admin" && password === "123") {
+    res.json({ success: true });
+  } else {
+    res.json({ success: false });
+  }
+});
 app.use(express.static(__dirname));
 
 
