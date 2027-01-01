@@ -42,10 +42,16 @@ app.use((req, res, next) => {
 });
 app.post("/login", (req, res) => {
   const { username, password } = req.body;
+
+  if (!username || !password) {
+    res.json({ success: false, error: "fields_empty" });
+    return;
+  }
+
   if (username === "admin" && password === "123") {
     res.json({ success: true });
   } else {
-    res.json({ success: false });
+    res.json({ success: false, error: "wrong_credentials" });
   }
 });
 app.use(express.static(__dirname));
