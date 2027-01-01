@@ -4,7 +4,7 @@ const path = require("path");
 const app = express();
 const PORT = process.env.PORT || 10000;
 
-app.set("trust proxy", 1);
+app.set("trust proxy", true);
 
 console.log("SERVER STARTED");
 app.use(express.urlencoded({ extended: true }));
