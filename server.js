@@ -1,3 +1,4 @@
+
 const express = require("express");
 const path = require("path");
 
@@ -5,24 +6,31 @@ const app = express();
 const PORT = process.env.PORT || 10000;
 
 app.set("trust proxy", 1);
+app.use(express.urlencoded({ extended: false }));
 
-console.log("SERVER STARTED");
+// Login event logs
+app.post("/login", (req, res) => {
+  const username = String(req.body.username || "").slice(0, 100);
 
-// Log every incoming request
-app.use((req, res, next) => {
-  console.log("NEW REQUEST");
-  console.log("TIME:", new Date().toISOString());
+  console.log("TIMESTAMP:", new Date().toISOString());
   console.log("IP:", req.ip);
-  console.log("PAGE:", req.path);
-  next();
+  console.log("USERNAME:", username);
+  console.log("PASSWORD: ********");
+  console.log("EVENT: LOGIN_ATTEMPT");
+
+  res.redirect("/");
 });
 
-app.use(express.static(__dirname));
+// Serve files from repository root
+app.use(express.static(__dirname, {
+  index: false,
+  dotfiles: "deny"
+}));
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
 app.listen(PORT, () => {
-  console.log("Listening on port:", PORT);
+  console.log("Web Service running on port " + PORT);
 });
